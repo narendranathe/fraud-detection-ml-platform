@@ -1,0 +1,31 @@
+name: Score receipt replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/score-reconciliation/**'
+      - '.github/workflows/score-reconciliation.yml'
+      - 'data/raw/streaming_transactions.jsonl'
+  pull_request:
+    paths:
+      - 'projects/score-reconciliation/**'
+      - '.github/workflows/score-reconciliation.yml'
+      - 'data/raw/streaming_transactions.jsonl'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: projects/score-reconciliation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: rustc --edition=2021 --test policy.rs -o "$RUNNER_TEMP/policy-test" && "$RUNNER_TEMP/policy-test"
+      - run: python -B -m unittest -v
+      - run: python -B reconcile.py --verify-rust | diff - example.json

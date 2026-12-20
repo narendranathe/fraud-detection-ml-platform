@@ -4,6 +4,14 @@ A consumer can score the same transaction twice after a restart. I built this pr
 
 [Design notes](https://narendranathe.github.io/fraud-detection.html) · [Consumer](src/data_ingestion/kafka_consumer.py) · [Batch tests](tests/test_consumer.py) · [Database schema](docker/init-db.sql)
 
+## [Did every transaction get a score?](projects/score-reconciliation/)
+
+A duplicate can hide a missing transaction even with 50 receipts for 50 requests. A read-only SQL check caught the mismatch in a 4,500-event replay. A Rust port reproduced the Python decisions on 90 batches.
+
+Run `python3 projects/score-reconciliation/reconcile.py` from the repository root with Python 3.11+.
+
+[Project and tests](projects/score-reconciliation/) · [Example output](projects/score-reconciliation/example.json) · [Portfolio case study](https://narendranathe.github.io/case-studies/#rust) · [Interactive demo](https://narendranathe.github.io/lab/#rust) · [Watch MP4](https://narendranathe.github.io/static/demos/rust.mp4)
+
 ## Follow a transaction
 
 1. The [generator](data/generate_synthetic_data.py) creates 100,000 synthetic transactions. It samples 30% of the held-out 15% for the streaming file, giving 4,500 events per pass.

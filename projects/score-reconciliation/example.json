@@ -1,0 +1,74 @@
+{
+  "source_events": 4500,
+  "batches": 90,
+  "ready": 86,
+  "held": [
+    {
+      "batch": 1,
+      "reasons": [
+        "missing"
+      ]
+    },
+    {
+      "batch": 2,
+      "reasons": [
+        "stale"
+      ]
+    },
+    {
+      "batch": 3,
+      "reasons": [
+        "approval_required"
+      ]
+    },
+    {
+      "batch": 4,
+      "reasons": [
+        "wrong_version"
+      ]
+    }
+  ],
+  "count_check_would_pass": true,
+  "first_batch": {
+    "expected": 50,
+    "received": 50,
+    "duplicate_replays": 1,
+    "missing": 1,
+    "unexpected": 0,
+    "conflicting": 0,
+    "wrong_version": 0,
+    "missing_sample": [
+      "TXN_0000088946"
+    ],
+    "oldest_age_us": 900000000,
+    "checks": {
+      "fresh": true,
+      "complete": false,
+      "approved": true,
+      "ready": false
+    },
+    "decision": "HOLD",
+    "reasons": [
+      "missing"
+    ]
+  },
+  "exact_retry": "READY",
+  "rust": {
+    "lab_cases": 372,
+    "lab_differences": {
+      "correct": {
+        "paths": 0,
+        "changed_decisions": 0
+      },
+      "strict_cutoff": {
+        "paths": 12,
+        "changed_decisions": 1
+      },
+      "skip_approval": {
+        "paths": 186,
+        "changed_decisions": 16
+      }
+    },
+    "batch_cases_matched": 90
+  }
+}
