@@ -1,0 +1,24 @@
+name: Settlement control
+on:
+  workflow_dispatch:
+  push:
+    paths: ['projects/settlement-control/**', '.github/workflows/settlement.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: projects/settlement-control
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 -m unittest -v
+      - run: node parity.mjs
+      - run: python3 reconcile.py --bench

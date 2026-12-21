@@ -1,4 +1,12 @@
-# Fraud scoring with Kafka and PostgreSQL
+# Payment reliability and fraud scoring
+
+## [Settlement Control](projects/settlement-control/)
+
+A $1,500 payout batch balances while one merchant is $140 short. I reconcile fees, refunds and payouts by merchant and currency, then quarantine conflicting retries. Five simulated cases are checked against independent SQL and JavaScript implementations.
+
+[Try the audit](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [Architecture and tests](projects/settlement-control/) · [SQL](projects/settlement-control/audit.sql)
+
+## Fraud scoring with Kafka and PostgreSQL
 
 A consumer can score the same transaction twice after a restart. I built this project to see which part of the pipeline should handle the retry, how to measure the backlog and what happens if a prediction never reaches the database.
 
