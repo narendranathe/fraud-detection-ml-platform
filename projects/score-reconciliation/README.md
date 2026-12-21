@@ -1,10 +1,10 @@
-# Did every transaction get a score?
+# Matching fraud scores to the right transactions
 
 [Portfolio](https://narendranathe.github.io/#rust) · [Case study](https://narendranathe.github.io/case-studies/#rust) · [Break the Rust rule](https://narendranathe.github.io/lab/#rust) · [30-second MP4](https://narendranathe.github.io/static/demos/rust.mp4) · [Run output](example.json)
 
-A fraud operations team expects one prediction per transaction. After a retry there can be 50 receipts for 50 transactions and still be a missing score. Releasing an incomplete report would hide the gap from reviewers.
+I sent 50 sample transactions through a test batch and counted 50 receipts. One transaction had two receipts. Another had none. A reviewer looking only at the count would have missed the gap.
 
-I built a read-only audit that compares transaction IDs, checks the scoring model version, measures the age of the oldest result and requires prior approval. The release decision controls the completeness of a report. It never approves or declines a payment.
+I matched receipts by transaction ID, checked the model version and the age of the oldest score, then looked for reviewer approval. I implemented the release rule in Python and Rust so I could compare their decisions on identical inputs. The rule decides whether a report is complete. It has no authority to approve a payment.
 
 ## Run it
 

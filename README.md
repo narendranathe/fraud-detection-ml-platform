@@ -1,8 +1,12 @@
-# Payment reliability and fraud scoring
+# Payment reconciliation and fraud scoring
+
+Imagine running a shop, checking your deposit and finding $140 missing. The processor checks the total for the day and says every dollar went out. Both of you can be right.
+
+I’m [Naren Edara](https://narendranathe.github.io/), a data engineer at ExponentHR. I built these independent examples with simulated payments to find out which checks would catch that kind of mistake before someone had to call support.
 
 ## [Settlement Control](projects/settlement-control/)
 
-A $1,500 payout batch balances while one merchant is $140 short. I reconcile fees, refunds and payouts by merchant and currency, then quarantine conflicting retries. Five simulated cases are checked against independent SQL and JavaScript implementations.
+Harbor and Birch are two shops in my example. The processor paid out the full $1,500, but Birch got $140 that belonged to Harbor. You can follow the charges, fees and refunds for each shop and try sending a payment twice. I checked all five scenarios independently in SQL and JavaScript.
 
 [Try the audit](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [Architecture and tests](projects/settlement-control/) · [SQL](projects/settlement-control/audit.sql)
 
@@ -14,7 +18,7 @@ A consumer can score the same transaction twice after a restart. I built this pr
 
 ## [Did every transaction get a score?](projects/score-reconciliation/)
 
-A duplicate can hide a missing transaction even with 50 receipts for 50 requests. A read-only SQL check caught the mismatch in a 4,500-event replay. A Rust port reproduced the Python decisions on 90 batches.
+In one batch, 50 transactions produced 50 receipts. One transaction appeared twice, leaving another without a score. Matching IDs in SQL caught the gap. I replayed 4,500 events in 90 batches to check that a Rust implementation made the same decisions as the Python original.
 
 Run `python3 projects/score-reconciliation/reconcile.py` from the repository root with Python 3.11+.
 
