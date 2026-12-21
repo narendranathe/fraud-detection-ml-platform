@@ -4,6 +4,10 @@ A payments team closes its day with $1,500 owed and $1,500 paid. Should it sign 
 
 [Run the audit](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [Inspect JSON](https://financial-data-lab.narendranath9.chatgpt.site/api/settlement?case=offset) · [CI](https://github.com/narendranathe/fraud-detection-ml-platform/actions/workflows/settlement.yml)
 
+[![Settlement Control demo frame](https://narendranathe.github.io/static/demos/settlement.webp)](https://narendranathe.github.io/static/demos/settlement.mp4)
+
+[22-second recording](https://narendranathe.github.io/static/demos/settlement.mp4) · [Case study](https://narendranathe.github.io/case-studies/#settlement) · [Portfolio](https://narendranathe.github.io/)
+
 ## Decision and ownership
 
 | Signal | Decision | Owner and evidence |
