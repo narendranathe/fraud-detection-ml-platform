@@ -1,0 +1,307 @@
+{
+  "duplicate": {
+    "batch": "B-071",
+    "decision": "REVIEW",
+    "exceptions": [
+      "missing",
+      "merchant_allocation"
+    ],
+    "coverage": {
+      "state": "INCOMPLETE",
+      "expected": 2,
+      "matched": 1,
+      "missing": 1,
+      "wrong_model": 0
+    },
+    "audit": {
+      "expected": 2,
+      "received": 2,
+      "duplicate_replays": 1,
+      "missing": 1,
+      "unexpected": 0,
+      "conflicting": 0,
+      "wrong_version": 0,
+      "missing_sample": [
+        "C-27"
+      ],
+      "oldest_age_us": 300000000,
+      "checks": {
+        "fresh": true,
+        "complete": false,
+        "approved": true,
+        "ready": false
+      },
+      "decision": "HOLD",
+      "reasons": [
+        "missing"
+      ]
+    },
+    "allocation": {
+      "status": "review",
+      "retries": 0,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 14000,
+          "excess": 14000
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 68000,
+          "short": 0,
+          "excess": 14000
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 82000,
+          "short": 14000,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "late": {
+    "batch": "B-071",
+    "decision": "REVIEW",
+    "exceptions": [
+      "merchant_allocation"
+    ],
+    "coverage": {
+      "state": "COVERED",
+      "expected": 2,
+      "matched": 2,
+      "missing": 0,
+      "wrong_model": 0
+    },
+    "audit": {
+      "expected": 2,
+      "received": 3,
+      "duplicate_replays": 1,
+      "missing": 0,
+      "unexpected": 0,
+      "conflicting": 0,
+      "wrong_version": 0,
+      "missing_sample": [],
+      "oldest_age_us": 300000000,
+      "checks": {
+        "fresh": true,
+        "complete": true,
+        "approved": true,
+        "ready": true
+      },
+      "decision": "READY",
+      "reasons": []
+    },
+    "allocation": {
+      "status": "review",
+      "retries": 0,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 14000,
+          "excess": 14000
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 68000,
+          "short": 0,
+          "excess": 14000
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 82000,
+          "short": 14000,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "corrected": {
+    "batch": "B-071",
+    "decision": "MATCHED",
+    "exceptions": [],
+    "coverage": {
+      "state": "COVERED",
+      "expected": 2,
+      "matched": 2,
+      "missing": 0,
+      "wrong_model": 0
+    },
+    "audit": {
+      "expected": 2,
+      "received": 3,
+      "duplicate_replays": 1,
+      "missing": 0,
+      "unexpected": 0,
+      "conflicting": 0,
+      "wrong_version": 0,
+      "missing_sample": [],
+      "oldest_age_us": 300000000,
+      "checks": {
+        "fresh": true,
+        "complete": true,
+        "approved": true,
+        "ready": true
+      },
+      "decision": "READY",
+      "reasons": []
+    },
+    "allocation": {
+      "status": "clear",
+      "retries": 0,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 0,
+          "excess": 0
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 54000,
+          "short": 0,
+          "excess": 0
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 96000,
+          "short": 0,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "unapproved": {
+    "batch": "B-071",
+    "decision": "REVIEW",
+    "exceptions": [
+      "approval_required"
+    ],
+    "coverage": {
+      "state": "COVERED",
+      "expected": 2,
+      "matched": 2,
+      "missing": 0,
+      "wrong_model": 0
+    },
+    "audit": {
+      "expected": 2,
+      "received": 3,
+      "duplicate_replays": 1,
+      "missing": 0,
+      "unexpected": 0,
+      "conflicting": 0,
+      "wrong_version": 0,
+      "missing_sample": [],
+      "oldest_age_us": 300000000,
+      "checks": {
+        "fresh": true,
+        "complete": true,
+        "approved": false,
+        "ready": false
+      },
+      "decision": "HOLD",
+      "reasons": [
+        "approval_required"
+      ]
+    },
+    "allocation": {
+      "status": "clear",
+      "retries": 0,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 0,
+          "excess": 0
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 54000,
+          "short": 0,
+          "excess": 0
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 96000,
+          "short": 0,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "conflict": {
+    "batch": "B-071",
+    "decision": "REVIEW",
+    "exceptions": [
+      "event_conflict"
+    ],
+    "coverage": {
+      "state": "COVERED",
+      "expected": 2,
+      "matched": 2,
+      "missing": 0,
+      "wrong_model": 0
+    },
+    "audit": {
+      "expected": 2,
+      "received": 3,
+      "duplicate_replays": 1,
+      "missing": 0,
+      "unexpected": 0,
+      "conflicting": 0,
+      "wrong_version": 0,
+      "missing_sample": [],
+      "oldest_age_us": 300000000,
+      "checks": {
+        "fresh": true,
+        "complete": true,
+        "approved": true,
+        "ready": true
+      },
+      "decision": "READY",
+      "reasons": []
+    },
+    "allocation": {
+      "status": "quarantine",
+      "conflicts": [
+        "P-01"
+      ],
+      "rows": []
+    }
+  }
+}

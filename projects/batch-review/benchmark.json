@@ -1,0 +1,75 @@
+{
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "arch": "x86_64",
+  "warmups": 1,
+  "network": false,
+  "samples": [
+    {
+      "orders": 100,
+      "merchants": 100,
+      "receipts": 100,
+      "events": 200,
+      "trials": [
+        {
+          "wall_ms": 4.582,
+          "cpu_ms": 4.585
+        },
+        {
+          "wall_ms": 4.126,
+          "cpu_ms": 4.128
+        },
+        {
+          "wall_ms": 3.387,
+          "cpu_ms": 3.39
+        }
+      ],
+      "median_wall_ms": 4.126,
+      "median_cpu_ms": 4.128
+    },
+    {
+      "orders": 1000,
+      "merchants": 1000,
+      "receipts": 1000,
+      "events": 2000,
+      "trials": [
+        {
+          "wall_ms": 18.087,
+          "cpu_ms": 18.091
+        },
+        {
+          "wall_ms": 23.916,
+          "cpu_ms": 23.919
+        },
+        {
+          "wall_ms": 24.856,
+          "cpu_ms": 24.859
+        }
+      ],
+      "median_wall_ms": 23.916,
+      "median_cpu_ms": 23.919
+    },
+    {
+      "orders": 10000,
+      "merchants": 10000,
+      "receipts": 10000,
+      "events": 20000,
+      "trials": [
+        {
+          "wall_ms": 212.123,
+          "cpu_ms": 212.116
+        },
+        {
+          "wall_ms": 183.753,
+          "cpu_ms": 183.739
+        },
+        {
+          "wall_ms": 190.982,
+          "cpu_ms": 190.961
+        }
+      ],
+      "median_wall_ms": 190.982,
+      "median_cpu_ms": 190.961
+    }
+  ]
+}
