@@ -2,7 +2,7 @@
 
 Imagine running a shop, checking your deposit and finding $140 missing. The processor checks the total for the day and says every dollar went out. Both of you can be right.
 
-I’m [Naren Edara](https://narendranathe.github.io/), a data engineer at ExponentHR. I built these independent examples with simulated payments to find out which checks would catch that kind of mistake before someone had to call support.
+I’m [Narendranath Edara](https://narendranathe.github.io/), a data engineer at ExponentHR. I built these independent examples with simulated payments to find out which checks would catch that kind of mistake before someone had to call support.
 
 ## [Settlement Control](projects/settlement-control/)
 
@@ -15,6 +15,12 @@ Harbor and Birch are two shops in my example. The processor paid out the full $1
 A consumer can score the same transaction twice after a restart. I built this project to see which part of the pipeline should handle the retry, how to measure the backlog and what happens if a prediction never reaches the database.
 
 [Design notes](https://narendranathe.github.io/fraud-detection.html) · [Consumer](src/data_ingestion/kafka_consumer.py) · [Batch tests](tests/test_consumer.py) · [Database schema](docker/init-db.sql)
+
+## [Tracking late scores in PostgreSQL and Redis](projects/score-coverage/)
+
+How quickly can a reviewer see that a missing score has arrived? I joined expected transaction IDs to predictions in PostgreSQL and cached each revision’s counts in Redis. Once the last score arrived, the next lookup showed zero missing even though the earlier result was still in the cache.
+
+[Replay the three cases](https://narendranathe.github.io/#data-platforms) · [SQL check](projects/score-coverage/coverage.sql) · [PostgreSQL 16 and Redis 7 test run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247) · [Snowflake SQL view tested in DuckDB](projects/score-coverage/snowflake.sql)
 
 ## [Did every transaction get a score?](projects/score-reconciliation/)
 
