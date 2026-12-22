@@ -4,6 +4,12 @@ Imagine running a shop, checking your deposit and finding $140 missing. The proc
 
 I’m [Narendranath Edara](https://narendranathe.github.io/), a data engineer at ExponentHR. I built these independent examples with simulated payments to find out which checks would catch that kind of mistake before someone had to call support.
 
+| Project | Implementation | Tests | GitHub Actions |
+| --- | --- | --- | --- |
+| [Fraud Score Coverage](projects/score-coverage/) | [PostgreSQL query](projects/score-coverage/coverage.sql) · [Redis lookup](projects/score-coverage/coverage_store.py) | [Late scores and cache outages](projects/score-coverage/integration.py) | [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247) |
+| [Settlement Control](projects/settlement-control/) | [Merchant audit](projects/settlement-control/audit.sql) · [Replay](projects/settlement-control/reconcile.py) | [Retries and shortfalls](projects/settlement-control/test_reconcile.py) | [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50922297304) |
+| [Fraud Score Reconciliation](projects/score-reconciliation/) | [Python](projects/score-reconciliation/reconcile.py) · [Rust](projects/score-reconciliation/policy.rs) | [Release decisions](projects/score-reconciliation/test_reconcile.py) | [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50922297187) |
+
 ## [Settlement Control](projects/settlement-control/)
 
 Harbor and Birch are two shops in my example. The processor paid out the full $1,500, but Birch got $140 that belonged to Harbor. You can follow the charges, fees and refunds for each shop and try sending a payment twice. I checked all five scenarios independently in SQL and JavaScript.
