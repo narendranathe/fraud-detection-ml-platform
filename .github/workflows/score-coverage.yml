@@ -1,0 +1,47 @@
+name: PostgreSQL and Redis score coverage
+on:
+  push:
+    paths:
+      - 'projects/score-coverage/**'
+      - 'docker/init-db.sql'
+      - '.github/workflows/score-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: ephemeral_test
+          POSTGRES_DB: testdb
+        ports: ['5432/tcp']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d testdb"
+          --health-interval 3s --health-timeout 3s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ['6379/tcp']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s --health-timeout 3s --health-retries 12
+    defaults:
+      run:
+        working-directory: projects/score-coverage
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python -m pip install -r requirements.txt
+      - name: Replay scores and check the warehouse view
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:ephemeral_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/testdb
+          TEST_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}/0
+        run: python integration.py
