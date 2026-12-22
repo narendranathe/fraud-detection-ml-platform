@@ -1,10 +1,14 @@
 # One balanced payout, two unresolved questions
 
+[Step through all five snapshots](https://narendranathe.github.io/case-studies/payments/) · [Adjust the cost model](https://narendranathe.github.io/case-studies/payments/#estimate) · [Inspect the 11-test run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/51135419545)
+
 Harbor expected $960 and received $820. The processor paid the right $1,500 in total. At the same time, the fraud team received two scoring receipts for two charges. I wanted to know whether the people closing the books could trust either count.
 
 I extended [Fraud Detection ML Platform](../../) with a read-only review of a **synthetic reporting batch**. I connected [score coverage](../score-coverage/), [receipt reconciliation](../score-reconciliation/) and [merchant settlement](../settlement-control/) using a batch identifier and the original charge IDs. The processor event ID for a charge must equal the manifest transaction ID in this exercise. A real processor might require a separate mapping.
 
 [Implementation](review.py) · [Tests](test_review.py) · [Saved replay](example.json) · [Timings](benchmark.json) · [Run history](https://github.com/narendranathe/fraud-detection-ml-platform/actions/workflows/batch-review.yml)
+
+At ExponentHR, one missing fix led me to compare the full list of active loads with the maintenance schedule. Fifteen databases had been left out. Here I applied the same idea to invented payments. The reviewer needs an independent list of orders to spot what never arrived. [Related work](https://narendranathe.github.io/#maintenance-recovery)
 
 ## What I wanted the reviewer to see
 
@@ -62,6 +66,8 @@ The replay is deterministic. Timings vary. [The benchmark](measure.py) builds on
 | 10,000 | 20,000 | 190.982 ms | 190.961 ms |
 
 For 10,000-charge batches, estimated CPU hours = batches × 190.961 ÷ 3,600,000. Multiply by an assumed CPU-hour rate for a compute-only scenario. For shared machines, minimum billing units and idle time may dominate that estimate. No customer savings were measured.
+
+At this size I’d first measure time spent reopening cases. The CPU estimate is tiny next to even one manual investigation. I’d track review minutes and false holds before adding infrastructure.
 
 ## What would change in production
 

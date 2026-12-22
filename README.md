@@ -4,6 +4,12 @@ Imagine running a shop, checking your deposit and finding $140 missing. The proc
 
 I’m [Narendranath Edara](https://narendranathe.github.io/), a data engineer at ExponentHR. I built these independent examples with simulated payments to find out which checks would catch that kind of mistake before someone had to call support.
 
+## [Start with the combined payment review](projects/batch-review/)
+
+I connected the three checks below using an independent list of orders. Let the missing score arrive. Harbor is still short $140. The replay shows what the risk team can close and what the payments team still needs to investigate.
+
+[Try five inputs](https://narendranathe.github.io/case-studies/payments/) · [Trace the architecture](projects/batch-review/#how-the-handoff-works) · [Run the tests](projects/batch-review/test_review.py) · [Estimate compute cost](https://narendranathe.github.io/case-studies/payments/#estimate)
+
 | Project | Implementation | Tests | GitHub Actions |
 | --- | --- | --- | --- |
 | [Fraud Score Coverage](projects/score-coverage/) | [PostgreSQL query](projects/score-coverage/coverage.sql) · [Redis lookup](projects/score-coverage/coverage_store.py) | [Late scores and cache outages](projects/score-coverage/integration.py) | [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247) |

@@ -2,6 +2,8 @@
 
 [Portfolio](https://narendranathe.github.io/#rust) · [Case study](https://narendranathe.github.io/case-studies/#rust) · [Break the Rust rule](https://narendranathe.github.io/lab/#rust) · [30-second MP4](https://narendranathe.github.io/static/demos/rust.mp4) · [Run output](example.json)
 
+A late score can clear the risk review while a shop is still owed money. [See the combined review](../batch-review/) or [walk through the decisions](https://narendranathe.github.io/case-studies/payments/).
+
 I sent 50 sample transactions through a test batch and counted 50 receipts. One transaction had two receipts. Another had none. A reviewer looking only at the count would have missed the gap.
 
 I matched receipts by transaction ID, checked the model version and the age of the oldest score, then looked for reviewer approval. I implemented the release rule in Python and Rust so I could compare their decisions on identical inputs. The rule decides whether a report is complete. It has no authority to approve a payment.

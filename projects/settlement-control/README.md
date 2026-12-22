@@ -2,6 +2,8 @@
 
 Harbor’s deposit came to $820. The shop was owed $960. Birch received $680 instead of $540. Add the two deposits together and you get exactly the $1,500 the processor was supposed to pay.
 
+The right payment total can still refer to the wrong charge. [See the combined review](../batch-review/) or [walk through the decisions](https://narendranathe.github.io/case-studies/payments/).
+
 I made up these two shops to show what gets lost when you check only the total. Try correcting the deposits, then replay an event with a different amount. The first change should let the team close the batch. The second should send them back to the processor’s records.
 
 [Run the audit](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [Inspect JSON](https://financial-data-lab.narendranath9.chatgpt.site/api/settlement?case=offset) · [CI](https://github.com/narendranathe/fraud-detection-ml-platform/actions/workflows/settlement.yml)

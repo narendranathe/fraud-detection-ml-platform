@@ -2,6 +2,8 @@
 
 A reviewer receives 50 receipts for 50 transactions. One payment has two receipts and one has none. If the reviewer only counts messages, the report looks complete. I built a small replay to find the missing score, then made the read path handle a late arrival without waiting for a cache entry to expire.
 
+A complete count still needs to match the original charge IDs. [See the combined review](../batch-review/) or [walk through the decisions](https://narendranathe.github.io/case-studies/payments/).
+
 [See the portfolio](https://narendranathe.github.io/#data-platforms) · [Run history](https://github.com/narendranathe/fraud-detection-ml-platform/actions/workflows/score-coverage.yml) · [Existing Kafka consumer](../../src/data_ingestion/kafka_consumer.py)
 
 ## What the reviewer sees
